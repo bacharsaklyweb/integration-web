@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta
+    name="description"
+    content="NEXUS TECH — premium PCs, smartphones, processors, GPUs and memory, curated for people who refuse to compromise."
+  />
+
+  <title>NEXUS TECH — Upgrade Your Reality</title>
+
+  <!-- Typography: Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Icons: Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Inline favicon so the page never requests a missing file -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0c'/%3E%3Cpath d='M18 46V18h6l16 20V18h6v28h-6L24 26v20z' fill='%2300f0ff'/%3E%3C/svg%3E"
+  />
+</head>
+
+<body>
+  <!-- Accessibility: keyboard users can jump straight to content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================
+       HEADER
+       Sticky, glassmorphic. JS adds `.is-scrolled` past 50px.
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <!-- Text logo -->
+      <a class="logo" href="#home" aria-label="NEXUS TECH — home">
+        <span class="logo__mark" aria-hidden="true">
+          <i class="fa-solid fa-microchip"></i>
+        </span>
+        <span class="logo__text">NEXUS <span class="logo__accent">TECH</span></span>
+      </a>
+
+      <!-- Primary navigation -->
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="#home">Home</a></li>
+          <li class="nav__item"><a class="nav__link is-active" href="#products" data-filter="all" aria-current="true">All</a></li>
+          <li class="nav__item"><a class="nav__link" href="#products" data-filter="components">Components</a></li>
+          <li class="nav__item"><a class="nav__link" href="#products" data-filter="laptops">Laptops</a></li>
+          <li class="nav__item"><a class="nav__link" href="#products" data-filter="phones">Phones</a></li>
+          <li class="nav__item"><a class="nav__link" href="#products" data-filter="peripherals">Peripherals</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search -->
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <label class="sr-only" for="searchInput">Search products</label>
+        <i class="fa-solid fa-magnifying-glass search__icon" aria-hidden="true"></i>
+        <input
+          class="search__input"
+          id="searchInput"
+          name="q"
+          type="search"
+          placeholder="Search GPUs, phones…"
+          enterkeyhint="search"
+        />
+      </form>
+
+      <!-- Cart + mobile menu toggle -->
+      <div class="header__actions">
+        <button
+          class="cart history-button"
+          id="historyButton"
+          type="button"
+          aria-label="Historique des commandes"
+          aria-haspopup="dialog"
+          aria-controls="historyDrawer"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+          <span
+            class="cart__badge"
+            id="historyCount"
+            data-count="0"
+            aria-hidden="true"
+            hidden
+            >0</span
+          >
+        </button>
+
+        <button
+          class="cart"
+          id="cartButton"
+          type="button"
+          aria-label="Open cart, 0 items"
+          aria-haspopup="dialog"
+          aria-controls="cartDrawer"
+        >
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart__badge" id="cartCount" data-count="0" aria-hidden="true">0</span>
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <!-- Decorative animated background -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <span class="orb orb--cyan"></span>
+        <span class="orb orb--violet"></span>
+        <span class="orb orb--blue"></span>
+      </div>
+
+      <div class="container hero__content">
+        <p class="hero__eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Next-gen hardware · Curated
+        </p>
+
+        <h1 class="hero__title" id="heroTitle">
+          Upgrade Your <span class="text-gradient">Reality</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Flagship GPUs, unlocked processors, and halo devices — engineered for
+          people who measure performance in frames, not promises.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#products">
+            Shop Now
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn--ghost" href="#products">Browse components</a>
+        </div>
+
+        <ul class="hero__stats">
+          <li><strong>Free 48h</strong><span>Delivery</span></li>
+          <li><strong>3-Year</strong><span>Warranty</span></li>
+          <li><strong>100%</strong><span>Authentic stock</span></li>
+        </ul>
+      </div>
+
+      <a class="hero__scroll" href="#products" aria-label="Scroll to featured products">
+        <span aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- PRODUCTS (populated in Phase 2) -->
+    <section class="products" id="products" aria-labelledby="productsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">// Featured collection</p>
+          <h2 class="section-title" id="productsTitle">Built for the bleeding edge</h2>
+          <p class="section-copy">
+            Every unit benchmarked, binned, and verified before it ships. Filter by
+            category or search the catalog to find your next upgrade.
+          </p>
+        </header>
+
+        <div class="products__toolbar">
+          <p class="products__count" id="productCount">Loading catalog…</p>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Product cards are rendered here by script.js -->
+          <div class="placeholder-card">
+            <span class="placeholder-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+            </span>
+            <h3>Loading catalog</h3>
+            <p>Fetching the latest hardware…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--footer" href="#home" aria-label="NEXUS TECH — home">
+          <span class="logo__mark" aria-hidden="true">
+            <i class="fa-solid fa-microchip"></i>
+          </span>
+          <span class="logo__text">NEXUS <span class="logo__accent">TECH</span></span>
+        </a>
+        <p>
+          High-end electronics for builders, players, and creators. Sourced
+          direct, tested in-house, shipped fast.
+        </p>
+        <ul class="socials" aria-label="NEXUS TECH on social media">
+          <li><a href="#" aria-label="NEXUS TECH on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="NEXUS TECH on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="NEXUS TECH on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="NEXUS TECH on Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footerShop">
+        <h3 id="footerShop">Shop</h3>
+        <ul>
+          <li><a href="#products">Graphics cards</a></li>
+          <li><a href="#products">Processors</a></li>
+          <li><a href="#products">Memory &amp; storage</a></li>
+          <li><a href="#products">Laptops</a></li>
+          <li><a href="#products">Smartphones</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-labelledby="footerSupport">
+        <h3 id="footerSupport">Support</h3>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Shipping &amp; returns</a></li>
+          <li><a href="#">Warranty claims</a></li>
+          <li><a href="#">Track an order</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__contact">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="mailto:support@nexustech.example">support@nexustech.example</a></li>
+          <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+          <li>Mon–Fri · 09:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 NEXUS TECH. All rights reserved.</p>
+      <ul class="footer__legal">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       CART DRAWER — “Panier”
+       Off-screen by default; body.is-cart-open slides it in.
+       ============================================================ -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <header class="cart-drawer__head">
+      <div>
+        <p class="cart-drawer__eyebrow">Panier</p>
+        <h2 id="cartDrawerTitle">Your Cart</h2>
+      </div>
+      <button class="cart-drawer__close" id="cartClose" type="button" aria-label="Close cart">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="cart-drawer__items" id="cartItems">
+      <!-- Line items are rendered by script.js -->
+      <div class="cart-empty">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <h3>Your cart is empty</h3>
+        <p>Add some hardware to get started.</p>
+        <button class="btn btn--ghost" type="button" data-cart-action="browse">
+          Browse products
+        </button>
+      </div>
+    </div>
+
+    <footer class="cart-drawer__foot">
+      <div class="cart-drawer__row">
+        <span>Total</span>
+        <strong id="cartTotal">0.00 TND</strong>
+      </div>
+      <p class="cart-drawer__note">Prices include all taxes. Shipping added at checkout.</p>
+      <button class="btn btn--primary cart-drawer__checkout" id="checkoutButton" type="button">
+        Checkout
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </footer>
+  </aside>
+
+  <!-- ============================================================
+       CHECKOUT OVERLAY — Phase 3
+       Hidden until `checkout:requested` fires (see script.js).
+       Two columns on desktop, stacked on mobile.
+       ============================================================ -->
+  <section
+    class="checkout"
+    id="checkout-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutTitle"
+    aria-hidden="true"
+  >
+    <div class="checkout__panel" id="checkoutPanel">
+      <header class="checkout__head">
+        <div>
+          <p class="checkout__eyebrow">// Secure checkout</p>
+          <h2 id="checkoutTitle">Complete your order</h2>
+        </div>
+        <button
+          class="checkout__close"
+          id="checkoutClose"
+          type="button"
+          aria-label="Close checkout"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <!-- The summary lives inside the form so "Pay Now" submits it natively -->
+      <form class="checkout__body" id="checkoutForm" novalidate>
+        <!-- LEFT COLUMN · shipping + payment -->
+        <div class="checkout__col checkout__col--form">
+          <fieldset class="checkout__group">
+            <legend class="checkout__legend">
+              <span class="checkout__step" aria-hidden="true">01</span>
+              Shipping details
+            </legend>
+
+            <div class="checkout__fields">
+              <div class="field">
+                <label class="field__label" for="checkoutName">Full Name</label>
+                <input
+                  class="field__input"
+                  id="checkoutName"
+                  name="name"
+                  type="text"
+                  placeholder="Alex Mercer"
+                  autocomplete="name"
+                  aria-describedby="err-name"
+                />
+                <p class="field__error" id="err-name" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="checkoutEmail">Email</label>
+                <input
+                  class="field__input"
+                  id="checkoutEmail"
+                  name="email"
+                  type="email"
+                  placeholder="alex@nexustech.example"
+                  autocomplete="email"
+                  aria-describedby="err-email"
+                />
+                <p class="field__error" id="err-email" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="checkoutPhone">Numéro de téléphone</label>
+                <div class="field__phone">
+                  <span class="field__phone-prefix" aria-hidden="true">+216</span>
+                  <input
+                    class="field__input"
+                    id="checkoutPhone"
+                    name="phone"
+                    type="tel"
+                    inputmode="numeric"
+                    placeholder="XX XXX XXX"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    aria-describedby="err-phone"
+                  />
+                </div>
+                <p class="field__error" id="err-phone" aria-live="polite"></p>
+              </div>
+
+              <div class="field field--full">
+                <label class="field__label" for="checkoutAddress">Shipping Address</label>
+                <input
+                  class="field__input"
+                  id="checkoutAddress"
+                  name="address"
+                  type="text"
+                  placeholder="221B Neon Street, Neo Tokyo 101-0021"
+                  autocomplete="street-address"
+                  aria-describedby="err-address"
+                />
+                <p class="field__error" id="err-address" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout__group">
+            <legend class="checkout__legend">
+              <span class="checkout__step" aria-hidden="true">02</span>
+              Payment method
+              <span class="checkout__badge">Mock</span>
+            </legend>
+
+            <div class="checkout__fields">
+              <div class="field field--full">
+                <label class="field__label" for="checkoutCard">Card Number</label>
+                <input
+                  class="field__input"
+                  id="checkoutCard"
+                  name="card"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="4242 4242 4242 4242"
+                  maxlength="19"
+                  autocomplete="cc-number"
+                  aria-describedby="err-card"
+                />
+                <p class="field__error" id="err-card" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="checkoutExpiry">Expiry Date</label>
+                <input
+                  class="field__input"
+                  id="checkoutExpiry"
+                  name="expiry"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  autocomplete="cc-exp"
+                  aria-describedby="err-expiry"
+                />
+                <p class="field__error" id="err-expiry" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="checkoutCvv">CVV</label>
+                <input
+                  class="field__input"
+                  id="checkoutCvv"
+                  name="cvv"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="123"
+                  maxlength="4"
+                  autocomplete="cc-csc"
+                  aria-describedby="err-cvv"
+                />
+                <p class="field__error" id="err-cvv" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <p class="checkout__disclaimer">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              Demo checkout — no real payment is processed and no card is charged.
+            </p>
+          </fieldset>
+        </div>
+
+        <!-- RIGHT COLUMN · order summary -->
+        <aside class="checkout__col checkout__col--summary" aria-labelledby="summaryTitle">
+          <h3 class="checkout__summary-title" id="summaryTitle">Order Summary</h3>
+
+          <ul class="checkout__items" id="checkoutItems">
+            <!-- Line items are rendered by script.js -->
+          </ul>
+
+          <dl class="checkout__totals">
+            <div class="checkout__total-row">
+              <dt>Subtotal</dt>
+              <dd id="checkoutSubtotal">0.00 TND</dd>
+            </div>
+            <div class="checkout__total-row">
+              <dt>Shipping <span>Mock</span></dt>
+              <dd id="checkoutShipping">15.00 TND</dd>
+            </div>
+            <div class="checkout__total-row checkout__total-row--grand">
+              <dt>Total</dt>
+              <dd id="checkoutTotal">0.00 TND</dd>
+            </div>
+          </dl>
+
+          <button class="btn btn--primary checkout__pay" id="checkoutPay" type="submit">
+            <span class="checkout__spinner" aria-hidden="true"></span>
+            <span id="payLabel">Pay Now</span>
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          </button>
+
+          <button class="btn btn--ghost checkout__back" id="checkoutBack" type="button">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            Back to Cart
+          </button>
+        </aside>
+      </form>
+
+      <!-- Success state: revealed by .is-complete on the panel -->
+      <div
+        class="checkout__success"
+        id="success-message"
+        role="status"
+        aria-live="polite"
+        aria-hidden="true"
+      >
+        <span class="checkout__check" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <h3 class="checkout__success-title">Order Confirmed!</h3>
+        <p class="checkout__success-copy">
+          Your mock payment went through and your hardware is being prepared for
+          dispatch. A confirmation is on its way to your inbox.
+        </p>
+        <p class="checkout__order">Commande <strong id="successOrder">#NX-000000</strong> · Facture <strong id="successInvoice">FAC-2026-0001</strong></p>
+        <p class="checkout__order">Tél. <strong id="successPhone">+216 00 000 000</strong></p>
+        <div class="checkout__success-actions">
+          <button class="btn btn--primary" id="viewInvoice" type="button">
+            <i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+            Voir la facture
+          </button>
+          <button class="btn btn--ghost checkout__continue" id="continueShopping" type="button">
+            Continue Shopping
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INVOICE OVERLAY — Phase 4 ("La Facture")
+       Populated by script.js; printable on its own via @media print.
+       ============================================================ -->
+  <section
+    class="invoice-overlay"
+    id="invoice-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="invoiceTitle"
+    aria-hidden="true"
+  >
+    <div class="invoice-shell" id="invoiceShell">
+      <div class="invoice__toolbar">
+        <div class="invoice__toolbar-head">
+          <p class="invoice__eyebrow">// Document officiel</p>
+          <h2 class="invoice__toolbar-title" id="invoiceTitle">Facture</h2>
+        </div>
+
+        <div class="invoice__toolbar-actions">
+          <button class="btn btn--primary invoice__action" id="invoicePrint" type="button">
+            <i class="fa-solid fa-print" aria-hidden="true"></i>
+            <span>Imprimer / Enregistrer en PDF</span>
+          </button>
+          <button class="btn btn--ghost invoice__action" id="invoiceDownload" type="button">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span>Télécharger (.html)</span>
+          </button>
+          <button
+            class="invoice__close"
+            id="invoiceClose"
+            type="button"
+            aria-label="Fermer la facture"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="invoice-scroll" id="invoiceScroll">
+        <!-- Invoice markup is rendered by script.js -->
+        <div id="invoiceSheet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PURCHASE HISTORY DRAWER — Phase 4
+       Mirrors the cart drawer; body.is-history-open slides it in.
+       ============================================================ -->
+  <div class="cart-overlay history-overlay" id="historyOverlay" aria-hidden="true"></div>
+
+  <aside
+    class="history-drawer"
+    id="historyDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="historyTitle"
+    aria-hidden="true"
+  >
+    <header class="cart-drawer__head">
+      <div>
+        <p class="cart-drawer__eyebrow">Historique</p>
+        <h2 id="historyTitle">Mes commandes</h2>
+      </div>
+      <button
+        class="cart-drawer__close"
+        id="historyClose"
+        type="button"
+        aria-label="Fermer l'historique"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="cart-drawer__items">
+      <ul class="history-list" id="historyList">
+        <!-- Order cards are rendered by script.js -->
+      </ul>
+    </div>
+
+    <footer class="cart-drawer__foot history-foot">
+      <div class="history-confirm" id="historyConfirm" hidden>
+        <p class="history-confirm__copy">
+          Supprimer définitivement toutes les commandes enregistrées ?
+        </p>
+        <div class="history-confirm__actions">
+          <button class="btn btn--danger" type="button" data-history-action="confirm">
+            Confirmer
+          </button>
+          <button class="btn btn--ghost" type="button" data-history-action="cancel">
+            Annuler
+          </button>
+        </div>
+      </div>
+
+      <button
+        class="btn history-clear"
+        type="button"
+        data-history-action="clear"
+      >
+        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+        Vider l'historique
+      </button>
+    </footer>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
